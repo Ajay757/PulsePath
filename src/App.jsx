@@ -5,6 +5,11 @@ import {
   getInitialLeaderboard,
   saveLeaderboard,
 } from './leaderboard.js'
+import {
+  getPersonalBest,
+  isBetterRun,
+  saveRun,
+} from './savedRuns.js'
 import SetupScreen from './screens/SetupScreen.jsx'
 import GameScreen from './screens/GameScreen.jsx'
 import ResultsScreen from './screens/ResultsScreen.jsx'
@@ -90,7 +95,31 @@ function App() {
   }
 
   const showResults = (gameResults) => {
-    setResults(gameResults)
+    const finishedAt = new Date().toISOString()
+    const localRun = {
+      id: crypto.randomUUID(),
+      difficultyId: gameResults.difficultyId,
+      difficultyPlayed: gameResults.difficultyPlayed,
+      themeId: gameResults.themeId,
+      themeUsed: gameResults.themeUsed,
+      highestLevelReached: gameResults.highestLevelReached,
+      longestSequenceRemembered: gameResults.longestSequenceRemembered,
+      savedAt: finishedAt,
+    }
+    const previousBest = getPersonalBest(localRun.difficultyId)
+    const isNewPersonalBest = isBetterRun(localRun, previousBest)
+    const recentRuns = saveRun(localRun)
+    const personalBest = isNewPersonalBest
+      ? localRun
+      : getPersonalBest(localRun.difficultyId)
+
+    setResults({
+      ...gameResults,
+      savedAt: finishedAt,
+      personalBest,
+      isNewPersonalBest,
+      recentRuns,
+    })
     setPlayScreen(PLAY_SCREENS.RESULTS)
     setActiveTab(TABS.PLAY)
   }

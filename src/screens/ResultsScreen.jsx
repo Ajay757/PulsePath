@@ -1,6 +1,19 @@
 import { useState } from 'react'
 import GameShell from '../components/GameShell.jsx'
 
+function formatRunDate(savedAt) {
+  if (!savedAt) {
+    return 'Not saved'
+  }
+
+  return new Intl.DateTimeFormat(undefined, {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(new Date(savedAt))
+}
+
 function ResultsScreen({
   results,
   onPlayAgain,
@@ -23,6 +36,8 @@ function ResultsScreen({
     difficultyPlayed: 'Not available',
     themeUsed: 'Not available',
   }
+  const personalBest = gameResults.personalBest
+  const recentRuns = gameResults.recentRuns ?? []
 
   const handleSaveRun = (event) => {
     event.preventDefault()
@@ -60,7 +75,7 @@ function ResultsScreen({
             <span>Longest Sequence</span>
             <strong>{gameResults.longestSequenceRemembered} Steps</strong>
           </article>
-          <article className="result-card gold-card">
+          <article className="result-card danger-card">
             <span>Difficulty Played</span>
             <strong>{gameResults.difficultyPlayed}</strong>
           </article>
@@ -68,6 +83,40 @@ function ResultsScreen({
             <span>Theme Used</span>
             <strong>{gameResults.themeUsed}</strong>
           </article>
+          <article className="result-card personal-best-card">
+            <span>Personal Best</span>
+            <strong>
+              {personalBest
+                ? `LVL ${personalBest.highestLevelReached} / ${personalBest.longestSequenceRemembered} Steps`
+                : 'No Runs Yet'}
+            </strong>
+            {gameResults.isNewPersonalBest && (
+              <em>New Personal Best!</em>
+            )}
+          </article>
+        </section>
+
+        <section className="local-runs-panel" aria-label="Recent local runs">
+          <div className="panel-heading-row">
+            <h2>Recent Runs</h2>
+            <span>Saved locally</span>
+          </div>
+
+          {recentRuns.length > 0 ? (
+            <div className="recent-run-list">
+              {recentRuns.slice(0, 5).map((run) => (
+                <article className="recent-run-item" key={run.id}>
+                  <strong>{run.difficultyPlayed}</strong>
+                  <span>{run.themeUsed}</span>
+                  <span>LVL {run.highestLevelReached}</span>
+                  <span>{run.longestSequenceRemembered} Steps</span>
+                  <time dateTime={run.savedAt}>{formatRunDate(run.savedAt)}</time>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="empty-local-runs">No recent runs saved yet.</p>
+          )}
         </section>
 
         <form className="save-run-panel" onSubmit={handleSaveRun}>

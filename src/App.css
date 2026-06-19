@@ -530,6 +530,15 @@ button:disabled {
   text-shadow: none;
 }
 
+.theme-forest .results-grid .cyan-card,
+.theme-forest .results-grid .green-card,
+.theme-forest .results-grid .danger-card,
+.theme-forest .results-grid .purple-card {
+  border-color: #365f2d;
+  color: #365f2d;
+  box-shadow: none;
+}
+
 .theme-forest .secondary-action,
 .theme-forest .compact-action {
   color: #4d3923;
@@ -771,6 +780,70 @@ button:disabled {
   box-shadow: 0 0 18px var(--theme-cyan-shadow);
 }
 
+.local-runs-panel {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.2rem;
+  border: 3px solid var(--theme-border);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 2px,
+      transparent 2px 5px
+    ),
+    color-mix(in srgb, var(--theme-panel) 88%, transparent);
+  box-shadow: 0 0 14px var(--theme-success-shadow);
+}
+
+.panel-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel-heading-row h2 {
+  margin: 0;
+  color: var(--theme-cyan);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  text-shadow: 0 0 10px var(--theme-cyan-shadow);
+}
+
+.panel-heading-row span,
+.empty-local-runs {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.recent-run-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.recent-run-item {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.2fr) minmax(110px, 1.1fr) 80px 96px minmax(98px, 0.8fr);
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.55rem 0.75rem;
+  border: 2px solid color-mix(in srgb, var(--theme-border) 80%, transparent);
+  background: color-mix(in srgb, var(--theme-card-dark) 76%, transparent);
+  color: var(--theme-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.recent-run-item strong {
+  color: var(--theme-title);
+}
+
+.recent-run-item time {
+  color: var(--theme-text);
+}
+
 .save-run-panel label {
   color: var(--theme-cyan);
   font-weight: 900;
@@ -831,6 +904,21 @@ button:disabled {
   font-weight: 900;
 }
 
+.personal-best-card {
+  grid-column: 1 / -1;
+  min-height: 112px;
+  border-color: var(--theme-highlight);
+  color: var(--theme-highlight);
+  box-shadow: 0 0 18px var(--theme-highlight-shadow);
+}
+
+.personal-best-card em {
+  color: var(--theme-success);
+  font-style: normal;
+  font-weight: 900;
+  text-shadow: 0 0 10px var(--theme-success-shadow);
+}
+
 .cyan-card {
   border-color: var(--theme-cyan);
   color: var(--theme-cyan);
@@ -844,6 +932,12 @@ button:disabled {
 .gold-card {
   border-color: var(--theme-highlight);
   color: var(--theme-highlight);
+}
+
+.danger-card {
+  border-color: var(--theme-danger);
+  color: var(--theme-danger);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--theme-danger) 45%, transparent);
 }
 
 .purple-card {
@@ -976,6 +1070,14 @@ button:disabled {
 
   .game-hud {
     gap: 1.4rem;
+  }
+
+  .panel-heading-row {
+    display: grid;
+  }
+
+  .recent-run-item {
+    grid-template-columns: 1fr 1fr;
   }
 
   .leaderboard-row {
