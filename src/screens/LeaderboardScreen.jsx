@@ -23,7 +23,7 @@ function LeaderboardScreen({
     >
       <main className="screen leaderboard-screen">
         <section className="hero-block">
-          <h1 className="pixel-title">Leaderboard</h1>
+          <h1 className="pixel-title leaderboard-title">Leaderboard</h1>
           <p className="subtitle">Top 10 Runs by Difficulty</p>
         </section>
 
