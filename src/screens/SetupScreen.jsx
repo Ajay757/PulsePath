@@ -19,7 +19,10 @@ function SetupScreen({
   onThemeChange,
   onShowPlay,
   onShowLeaderboard,
+  onGoHome,
   theme,
+  musicEnabled,
+  onToggleMusic,
 }) {
   const [selectedDifficulty, setSelectedDifficulty] = useState(DEFAULT_DIFFICULTY)
   const selectedTheme = selectedThemeId ?? DEFAULT_THEME
@@ -37,7 +40,10 @@ function SetupScreen({
       activeTab="play"
       onShowPlay={onShowPlay}
       onShowLeaderboard={onShowLeaderboard}
+      onGoHome={onGoHome}
       theme={theme}
+      musicEnabled={musicEnabled}
+      onToggleMusic={onToggleMusic}
     >
       <main className="screen setup-screen">
         <section className="hero-block" aria-labelledby="game-title">
@@ -82,7 +88,7 @@ function SetupScreen({
 
           <fieldset className="choice-section">
             <legend>Select Theme</legend>
-            <div className="card-grid">
+            <div className="card-grid theme-grid">
               {Object.values(THEMES).map((theme) => {
                 const isSelected = selectedTheme === theme.id
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DEFAULT_DIFFICULTY, DEFAULT_THEME, THEMES } from './gameConfig.js'
 import {
   addLeaderboardEntry,
@@ -23,6 +23,7 @@ const TABS = {
 }
 
 function App() {
+  const audioRef = useRef(null)
   const [activeTab, setActiveTab] = useState(TABS.PLAY)
   const [playScreen, setPlayScreen] = useState(PLAY_SCREENS.SETUP)
   const [gameSettings, setGameSettings] = useState({
@@ -33,7 +34,36 @@ function App() {
   const [gameKey, setGameKey] = useState(0)
   const [leaderboard, setLeaderboard] = useState(getInitialLeaderboard)
   const [savedUsername, setSavedUsername] = useState('')
-  const activeTheme = THEMES[gameSettings.themeId]
+  const [musicEnabled, setMusicEnabled] = useState(false)
+  const activeTheme = THEMES[gameSettings.themeId] ?? THEMES[DEFAULT_THEME]
+
+  useEffect(() => {
+    const audio = audioRef.current
+
+    if (!audio) {
+      return
+    }
+
+    const nextSource = new URL(activeTheme.musicSrc, window.location.origin).href
+
+    audio.volume = 0.25
+    audio.loop = true
+
+    if (audio.src !== nextSource) {
+      audio.pause()
+      audio.src = nextSource
+      audio.load()
+    }
+
+    if (!musicEnabled) {
+      audio.pause()
+      return
+    }
+
+    audio.play().catch(() => {
+      setMusicEnabled(false)
+    })
+  }, [activeTheme.musicSrc, musicEnabled])
 
   const showPlay = () => {
     setActiveTab(TABS.PLAY)
@@ -79,6 +109,16 @@ function App() {
     setActiveTab(TABS.PLAY)
   }
 
+  const goHome = () => {
+    setResults(null)
+    setPlayScreen(PLAY_SCREENS.SETUP)
+    setActiveTab(TABS.PLAY)
+  }
+
+  const toggleMusic = () => {
+    setMusicEnabled((isEnabled) => !isEnabled)
+  }
+
   const saveRunToLeaderboard = (username) => {
     if (!results) {
       return { madeTopTen: false, rank: 0 }
@@ -116,6 +156,9 @@ function App() {
           onReturnToMenu={returnToSetup}
           onShowPlay={showPlay}
           onShowLeaderboard={showLeaderboard}
+          onGoHome={goHome}
+          musicEnabled={musicEnabled}
+          onToggleMusic={toggleMusic}
         />
       )
     }
@@ -129,7 +172,10 @@ function App() {
           onSaveRun={saveRunToLeaderboard}
           onShowPlay={showPlay}
           onShowLeaderboard={showLeaderboard}
+          onGoHome={goHome}
           theme={activeTheme}
+          musicEnabled={musicEnabled}
+          onToggleMusic={toggleMusic}
         />
       )
     }
@@ -141,7 +187,10 @@ function App() {
         onThemeChange={updateSelectedTheme}
         onShowPlay={showPlay}
         onShowLeaderboard={showLeaderboard}
+        onGoHome={goHome}
         theme={activeTheme}
+        musicEnabled={musicEnabled}
+        onToggleMusic={toggleMusic}
       />
     )
   }
@@ -156,8 +205,12 @@ function App() {
           theme={activeTheme}
           onShowPlay={showPlay}
           onShowLeaderboard={showLeaderboard}
+          onGoHome={goHome}
+          musicEnabled={musicEnabled}
+          onToggleMusic={toggleMusic}
         />
       )}
+      <audio ref={audioRef} preload="auto" />
     </>
   )
 }

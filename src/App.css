@@ -140,6 +140,9 @@ button:disabled {
 }
 
 .top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: grid;
   grid-template-columns: clamp(140px, 18vw, 210px) repeat(2, minmax(0, 1fr));
   min-height: 76px;
@@ -188,6 +191,60 @@ button:disabled {
   background: color-mix(in srgb, var(--theme-panel) 88%, transparent);
   color: var(--theme-title);
   text-shadow: 0 0 12px var(--theme-cyan);
+}
+
+.music-toggle {
+  display: grid;
+  position: absolute;
+  top: 50%;
+  right: clamp(1rem, 2.2vw, 2rem);
+  width: 56px;
+  height: 56px;
+  z-index: 2;
+  place-items: center;
+  border: 3px solid var(--theme-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--theme-card-dark) 78%, transparent);
+  color: var(--theme-muted);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--theme-accent) 38%, transparent),
+    inset 0 0 0 3px color-mix(in srgb, var(--theme-bg) 72%, transparent);
+  transform: translateY(-50%);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.music-toggle.is-on {
+  border-color: var(--theme-cyan);
+  color: var(--theme-title);
+  box-shadow:
+    0 0 18px var(--theme-cyan-shadow),
+    inset 0 0 0 3px color-mix(in srgb, var(--theme-cyan) 16%, transparent);
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  border-color: var(--theme-cyan);
+  color: var(--theme-title);
+  box-shadow:
+    0 0 24px var(--theme-cyan-shadow),
+    0 0 10px color-mix(in srgb, var(--theme-accent) 54%, transparent),
+    inset 0 0 0 3px color-mix(in srgb, var(--theme-accent) 42%, transparent);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.music-icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 6px var(--theme-cyan-shadow));
 }
 
 .torch {
@@ -289,6 +346,12 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
+}
+
+.theme-grid {
+  grid-template-columns: repeat(2, minmax(220px, 320px));
+  justify-content: center;
+  gap: 1rem;
 }
 
 .choice-card {
@@ -795,21 +858,23 @@ button:disabled {
 }
 
 .leaderboard-screen {
-  width: min(1180px, calc(100% - 32px));
+  width: min(920px, calc(100% - 32px));
 }
 
 .leaderboard-stack {
   display: grid;
   gap: 2rem;
+  justify-items: center;
 }
 
 .leaderboard-panel {
+  width: min(760px, 100%);
   margin-top: 0;
 }
 
 .leaderboard-row {
   display: grid;
-  grid-template-columns: 70px 1fr 130px;
+  grid-template-columns: 10% 60% 15% 15%;
   min-height: 64px;
   align-items: center;
   border-inline: 3px solid var(--theme-accent-strong);
@@ -820,8 +885,13 @@ button:disabled {
   font-weight: 900;
 }
 
+.leaderboard-row span:nth-child(4) {
+  justify-self: end;
+  text-align: right;
+}
+
 .leaderboard-panel .leaderboard-row {
-  grid-template-columns: 56px minmax(150px, 1fr) 110px 100px minmax(130px, 0.7fr);
+  grid-template-columns: 10% 60% 15% 15%;
 }
 
 .leaderboard-head {
@@ -863,6 +933,24 @@ button:disabled {
     padding: 0 0.35rem;
   }
 
+  .music-toggle {
+    top: 12px;
+    right: 0.9rem;
+    width: 46px;
+    height: 46px;
+    transform: none;
+  }
+
+  .music-toggle:hover,
+  .music-toggle:focus-visible {
+    transform: scale(1.06);
+  }
+
+  .music-icon {
+    width: 23px;
+    height: 23px;
+  }
+
   .torch {
     display: none;
   }
@@ -876,6 +964,11 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 
+  .theme-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
   .choice-card,
   .theme-card {
     min-height: 132px;
@@ -886,17 +979,13 @@ button:disabled {
   }
 
   .leaderboard-row {
-    grid-template-columns: 42px 1fr 82px;
+    grid-template-columns: 10% 58% 16% 16%;
     padding: 0 0.7rem;
     font-size: 0.8rem;
   }
 
   .leaderboard-panel .leaderboard-row {
-    grid-template-columns: 36px minmax(86px, 1fr) 64px 56px;
-  }
-
-  .leaderboard-panel .leaderboard-row span:last-child {
-    display: none;
+    grid-template-columns: 10% 58% 16% 16%;
   }
 }
 

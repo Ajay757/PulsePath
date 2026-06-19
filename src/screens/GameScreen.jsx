@@ -21,7 +21,10 @@ function GameScreen({
   onReturnToMenu,
   onShowPlay,
   onShowLeaderboard,
+  onGoHome,
   theme: activeTheme,
+  musicEnabled,
+  onToggleMusic,
 }) {
   const difficulty = DIFFICULTIES[difficultyId]
   const theme = THEMES[themeId]
@@ -168,7 +171,10 @@ function GameScreen({
       activeTab="play"
       onShowPlay={onShowPlay}
       onShowLeaderboard={onShowLeaderboard}
+      onGoHome={onGoHome}
       theme={activeTheme}
+      musicEnabled={musicEnabled}
+      onToggleMusic={onToggleMusic}
     >
       <main className="screen gameplay-screen">
         <button

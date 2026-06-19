@@ -8,7 +8,10 @@ function ResultsScreen({
   onSaveRun,
   onShowPlay,
   onShowLeaderboard,
+  onGoHome,
   theme,
+  musicEnabled,
+  onToggleMusic,
 }) {
   const [username, setUsername] = useState('')
   const [saveMessage, setSaveMessage] = useState('')
@@ -40,7 +43,10 @@ function ResultsScreen({
       activeTab="play"
       onShowPlay={onShowPlay}
       onShowLeaderboard={onShowLeaderboard}
+      onGoHome={onGoHome}
       theme={theme}
+      musicEnabled={musicEnabled}
+      onToggleMusic={onToggleMusic}
     >
       <main className="screen results-screen">
         <h1 className="game-over-title">Game Over</h1>

@@ -5,15 +5,21 @@ function LeaderboardScreen({
   leaderboard,
   onShowPlay,
   onShowLeaderboard,
+  onGoHome,
   activeUsername,
   theme,
+  musicEnabled,
+  onToggleMusic,
 }) {
   return (
     <GameShell
       activeTab="leaderboard"
       onShowPlay={onShowPlay}
       onShowLeaderboard={onShowLeaderboard}
+      onGoHome={onGoHome}
       theme={theme}
+      musicEnabled={musicEnabled}
+      onToggleMusic={onToggleMusic}
     >
       <main className="screen leaderboard-screen">
         <section className="hero-block">
@@ -34,7 +40,6 @@ function LeaderboardScreen({
                 <span>Player</span>
                 <span>Level</span>
                 <span>Steps</span>
-                <span>Theme</span>
               </div>
 
               {(leaderboard[difficulty.id] ?? []).map((entry, index) => (
@@ -51,7 +56,6 @@ function LeaderboardScreen({
                   <span>{entry.username}</span>
                   <span>LVL {entry.highestLevelReached}</span>
                   <span>{entry.longestSequenceRemembered}</span>
-                  <span>{entry.themeUsed}</span>
                 </div>
               ))}
             </section>

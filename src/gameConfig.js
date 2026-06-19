@@ -25,11 +25,12 @@ export const DIFFICULTIES = {
 export const DEFAULT_DIFFICULTY = DIFFICULTIES.beginner.id
 
 export const THEMES = {
-  dungeon: {
-    id: 'dungeon',
-    label: 'Dungeon',
-    className: 'theme-dungeon',
+  nexus: {
+    id: 'nexus',
+    label: 'Nexus',
+    className: 'theme-nexus',
     icon: '⚔',
+    musicSrc: '/audio/nexus-music.mp3',
     swatches: ['#090912', '#8b5cf6', '#67e8f9'],
     vars: {
       '--theme-bg': '#05050d',
@@ -63,6 +64,7 @@ export const THEMES = {
     label: 'Forest Adventure',
     className: 'theme-forest',
     icon: '♣',
+    musicSrc: '/audio/forest-music.mp3',
     swatches: ['#d7c095', '#4f7f3f', '#5c4328'],
     vars: {
       '--theme-bg': '#d7c095',
@@ -91,40 +93,7 @@ export const THEMES = {
       '--theme-scanline-opacity': '0.12',
     },
   },
-  space: {
-    id: 'space',
-    label: 'Space Station',
-    className: 'theme-space',
-    icon: '✦',
-    swatches: ['#070b2e', '#3157ff', '#6ee7f9'],
-    vars: {
-      '--theme-bg': '#03081f',
-      '--theme-bg-top': '#07113a',
-      '--theme-grid': 'rgba(73, 121, 255, 0.14)',
-      '--theme-panel': '#0b1538',
-      '--theme-panel-strong': '#10235a',
-      '--theme-card': '#111b44',
-      '--theme-card-dark': '#080f2b',
-      '--theme-text': '#eef6ff',
-      '--theme-muted': '#aebbd4',
-      '--theme-title': '#7dd3fc',
-      '--theme-title-shadow': '#2563eb',
-      '--theme-accent': '#3157ff',
-      '--theme-accent-strong': '#1d4ed8',
-      '--theme-cyan': '#67e8f9',
-      '--theme-cyan-shadow': 'rgba(103, 232, 249, 0.55)',
-      '--theme-success': '#38bdf8',
-      '--theme-success-shadow': 'rgba(56, 189, 248, 0.45)',
-      '--theme-highlight': '#e5e7eb',
-      '--theme-highlight-shadow': 'rgba(229, 231, 235, 0.42)',
-      '--theme-danger': '#f472b6',
-      '--theme-border': '#1d2c63',
-      '--theme-brown': '#eef6ff',
-      '--theme-active-text': '#04111f',
-      '--theme-scanline-opacity': '0.9',
-    },
-  },
 }
 
-export const DEFAULT_THEME = THEMES.dungeon.id
+export const DEFAULT_THEME = THEMES.nexus.id
 export const STARTING_LIVES = 3
